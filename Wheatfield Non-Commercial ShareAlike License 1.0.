@@ -1,0 +1,130 @@
+WHEATFIELD NON-COMMERCIAL SHAREALIKE LICENSE
+
+Version 1.0 — December 2026
+
+Copyright (c) 2026 Hatz-404
+
+1. DEFINITIONS
+
+1.1. "Project" means the software project distributed together with this license, including its source code, compiled code, documentation, design materials, and other accompanying resources.
+
+1.2. "Covered Materials" means all original materials included in or distributed as part of the Project, to the extent that the copyright or other relevant rights in those materials are held by the original copyright holder, Hatz-404.
+
+Covered Materials include, but are not limited to:
+
+- Source code and compiled code;
+- Scripts, configuration files, and other original technical materials;
+- Documentation, written content, and text;
+- User interface designs, layouts, and visual compositions;
+- Images, illustrations, photographs, and background artwork;
+- Logos, graphical elements, and other original visual artwork;
+- Original icons and other graphic assets;
+- Any other original materials created specifically for the Project.
+
+Covered Materials include content created manually or with the assistance of generative tools, provided the relevant rights are held by the copyright holder.
+
+1.3. "Excluded Materials" means materials included in or used by the Project that are not owned by the copyright holder or are otherwise subject to separate licensing terms.
+
+Excluded Materials may include:
+
+- Stock photographs, illustrations, and other stock assets;
+- Third-party icons, icon packs, and graphical resources;
+- Third-party fonts and typefaces;
+- External libraries, frameworks, and dependencies;
+- Other third-party software, content, or resources.
+
+Excluded Materials are not licensed under this document. Their use, modification, and redistribution remain subject to their respective licenses or permissions.
+
+1.4. "Derivative Work" means any modified version, adaptation, translation, or other work based upon the Covered Materials.
+
+1.5. "Non-Commercial Use" means use that is not primarily intended for or directed toward commercial advantage or monetary compensation.
+
+2. PERMISSIONS
+
+Subject to the terms and conditions of this license, permission is hereby granted to any person to:
+
+- Use the Covered Materials for non-commercial purposes;
+- Study, inspect, and copy the Covered Materials;
+- Modify and adapt the Covered Materials;
+- Create Derivative Works;
+- Distribute original and modified versions of the Covered Materials;
+- Share the Covered Materials and Derivative Works with others;
+- Use the Covered Materials for personal, educational, research, and other non-commercial purposes.
+
+These permissions apply to both the software and the original visual and written materials included in the Project.
+
+3. RESTRICTIONS
+
+The Covered Materials and Derivative Works may not be:
+
+- Sold or distributed for commercial advantage or monetary compensation;
+- Used as part of a commercial product or service;
+- Used in activities primarily intended to generate revenue or monetary compensation;
+- Relicensed under terms that conflict with this license.
+
+Commercial use requires prior written permission from the original copyright holder.
+
+Nothing in this section changes the licensing terms of Excluded Materials.
+
+4. ATTRIBUTION
+
+Any redistribution of the Covered Materials or Derivative Works must retain:
+
+- The original copyright notice;
+- The name of the original author, Hatz-404;
+- A link to the original Project repository;
+- A copy of this license.
+
+Derivative Works must clearly identify the modifications made to the original materials.
+
+Attribution must be reasonably visible and appropriate to the form of distribution. For example, attribution may be provided in a LICENSE file, README file, documentation, credits section, or equivalent location.
+
+5. SHAREALIKE
+
+Any Derivative Work distributed to third parties must be distributed under this same license.
+
+The distributor must not impose additional restrictions or licensing terms that prevent recipients from exercising the rights granted by this license.
+
+This requirement applies to the portions of the Derivative Work that are based upon or incorporate the Covered Materials.
+
+Excluded Materials remain subject to their respective licenses and are not required to be relicensed under this document.
+
+6. THIRD-PARTY MATERIALS
+
+This license does not grant any rights to Excluded Materials.
+
+Any person redistributing the Project is responsible for complying with the applicable licenses and attribution requirements for such materials.
+
+Where reasonably possible, third-party materials and their respective licenses should be identified in the Project documentation or in a separate notice file.
+
+The presence of Excluded Materials in the Project does not affect the licensing status of the Covered Materials.
+
+7. NO WARRANTY
+
+The Covered Materials are provided "AS IS", without warranty of any kind, express or implied, including but not limited to warranties of merchantability, fitness for a particular purpose, and non-infringement, to the extent permitted by applicable law.
+
+The copyright holder shall not be liable for any claims, damages, or other liabilities arising from the use, modification, distribution, or inability to use the Covered Materials, except where such liability cannot be excluded under applicable law.
+
+8. TERMINATION
+
+The rights granted under this license terminate automatically if a recipient violates its terms.
+
+If the violation is corrected, the rights may be reinstated, subject to applicable law and any additional conditions imposed by the copyright holder.
+
+Termination does not affect the rights of recipients who have received the Covered Materials in compliance with this license, provided they continue to comply with its terms.
+
+9. COPYRIGHT AND RIGHTS RESERVED
+
+This license does not transfer ownership of the Covered Materials or their copyright.
+
+The copyright holder retains all rights not expressly granted under this license.
+
+Nothing in this license shall be interpreted as granting rights to trademarks, third-party materials, or other intellectual property not owned by the copyright holder.
+
+10. APPLICABLE LAW
+
+This license shall be interpreted in accordance with applicable copyright law.
+
+If any provision of this license is found to be unenforceable, the remaining provisions shall remain in effect to the fullest extent permitted by law.
+
+END OF LICENSE
