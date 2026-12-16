@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ru" data-theme="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#99A98C">
+  <title>Калькулятор ХЕ</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --accent: #99A98C;
+      --accent-deep: #536B5B;
+      --accent-shadow: #71866F;
+      --ink: #263D35;
+      --cream: #F8F0D9;
+      --cream-soft: rgba(250, 244, 225, .94);
+      --field: #FFFDF7;
+      --nav: #536B5B;
+      --nav-ink: #F8F0D9;
+      --focus: #657D69;
+      --scene: url("assets/day.png");
+    }
+    html[data-theme="dawn"], html[data-theme="sunset"] {
+      --accent: #C2874A;
+      --accent-deep: #8E5E32;
+      --accent-shadow: #A8753E;
+      --ink: #3D3429;
+      --nav: #536B5B;
+      --nav-ink: #FFF2D8;
+      --focus: #A66D37;
+      --scene: url("assets/dawn-sunset.png");
+    }
+    html[data-theme="night"] {
+      --accent: #445076;
+      --accent-deep: #303B5D;
+      --accent-shadow: #34415F;
+      --ink: #263044;
+      --cream: #F1EBDD;
+      --cream-soft: rgba(242, 237, 222, .94);
+      --field: #FFFCF4;
+      --nav: #303B5D;
+      --nav-ink: #F2EDDE;
+      --focus: #526187;
+      --scene: url("assets/night.png");
+    }
+
+    * { box-sizing: border-box; }
+    html, body { width: 100%; min-height: 100%; margin: 0; }
+    body {
+      min-height: 100svh;
+      overflow: hidden;
+      color: var(--ink);
+      font-family: "Trebuchet MS", "Arial Rounded MT Bold", system-ui, sans-serif;
+      background: #99A98C;
+      transition: color .45s ease, background-color .45s ease;
+    }
+    .app {
+      position: relative;
+      width: 100%;
+      height: 100svh;
+      min-height: 520px;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .landscape {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background-image: var(--scene);
+      background-size: cover;
+      background-position: center center;
+      transition: filter .5s ease, background-image .5s ease;
+    }
+    .landscape::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(20, 35, 34, .02) 0%, rgba(20, 35, 34, .04) 48%, rgba(20, 35, 34, .17) 100%);
+      pointer-events: none;
+    }
+    .content {
+      position: absolute;
+      inset: 0 0 calc(92px + env(safe-area-inset-bottom)) 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: max(34px, env(safe-area-inset-top) + 20px) 0 28px;
+      scrollbar-width: none;
+    }
+    .content::-webkit-scrollbar { display: none; }
+    .screen {
+      width: min(88%, 560px);
+      margin: 0 auto;
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .screen.active { display: flex; }
+    .row {
+      min-height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 20px 22px 22px 27px;
+      border-radius: 54px;
+      background: var(--cream-soft);
+      border-left: 7px solid var(--accent);
+      border-bottom: 7px solid var(--accent-shadow);
+      box-shadow: 0 9px 18px rgba(35, 40, 28, .12), inset 0 1px 0 rgba(255,255,255,.65);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      transition: background .45s ease, border-color .45s ease, box-shadow .45s ease;
+    }
+    .row-label {
+      flex: 1 1 auto;
+      min-width: 0;
+      font-size: clamp(16px, 4.2vw, 23px);
+      line-height: 1.28;
+      font-weight: 500;
+      letter-spacing: -.025em;
+    }
+    .value, .entry {
+      flex: 0 0 auto;
+      width: clamp(104px, 31%, 150px);
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0 17px;
+      border: 0;
+      border-radius: 35px;
+      background: var(--field);
+      color: #25352F;
+      font: inherit;
+      font-size: clamp(21px, 5.3vw, 29px);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      box-shadow: inset 0 1px 2px rgba(32, 42, 34, .04);
+    }
+    .entry { outline: none; appearance: textfield; min-width: 0; }
+    .entry::-webkit-inner-spin-button, .entry::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    .entry::placeholder { color: #9B9B91; opacity: 1; font-size: .82em; }
+    .entry:focus-visible { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 55%, white); }
+    .result { font-weight: 600; color: var(--accent-deep); }
+    .tab-bar {
+      position: absolute;
+      z-index: 5;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: calc(92px + env(safe-area-inset-bottom));
+      padding: 0 8% env(safe-area-inset-bottom);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      background: var(--nav);
+      color: var(--nav-ink);
+      transition: background .45s ease, color .45s ease;
+    }
+    .tab-bar::before {
+      content: "";
+      position: absolute;
+      width: 190px;
+      height: 70px;
+      left: 25%;
+      top: -31px;
+      transform: translateX(-50%);
+      border-radius: 100px 100px 0 0;
+      background: var(--nav);
+      z-index: -1;
+      transition: left .28s ease, background .45s ease;
+    }
+    .tab-bar.cookie-active::before { left: 75%; }
+    .tab {
+      position: relative;
+      z-index: 1;
+      width: 88px;
+      height: 88px;
+      margin-top: -22px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      color: var(--nav-ink);
+      background: transparent;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tab svg { width: 52px; height: 52px; stroke: currentColor; }
+    .tab.active {
+      width: 104px;
+      height: 104px;
+      margin-top: -35px;
+      color: #15231E;
+      background: var(--cream);
+      box-shadow: 0 4px 14px rgba(19, 28, 24, .12);
+    }
+    .tab:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    @media (max-height: 680px) {
+      .content { padding-top: 20px; }
+      .screen { gap: 12px; }
+      .row { min-height: 88px; padding: 14px 18px 16px 22px; }
+      .value, .entry { min-height: 50px; }
+    }
+    @media (min-width: 700px) {
+      .screen { width: min(78%, 620px); }
+      .row { min-height: 120px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app" aria-label="Калькулятор хлебных единиц">
+    <div class="landscape" aria-hidden="true"></div>
+    <div class="content">
+      <section class="screen active" id="bread-screen" aria-label="Расчёт хлебных единиц">
+        <div class="row">
+          <label class="row-label" for="carbs">Количество углеводов (г):</label>
+          <input class="entry" type="number" id="carbs" inputmode="decimal" min="0" step="any" placeholder="0" aria-label="Количество углеводов в граммах">
+        </div>
+        <div class="row">
+          <span class="row-label">Хлебных единиц:</span>
+          <output class="value result" id="breadUnits">0</output>
+        </div>
+        <div class="row">
+          <span class="row-label">Граммов продукта в 4 ХЕ:</span>
+          <output class="value result" id="gramsPerXE">0</output>
+        </div>
+      </section>
+
+      <section class="screen" id="cookie-screen" aria-label="Расчёт углеводов в печенье">
+        <div class="row">
+          <label class="row-label" for="packageWeight">Вес упаковки (г):</label>
+          <input class="entry" type="number" id="packageWeight" inputmode="decimal" min="0" step="any" placeholder="Введи">
+        </div>
+        <div class="row">
+          <label class="row-label" for="carbsInPackage">Количество углеводов на 100 г (г):</label>
+          <input class="entry" type="number" id="carbsInPackage" inputmode="decimal" min="0" step="any" placeholder="Введи">
+        </div>
+        <div class="row">
+          <label class="row-label" for="cookiesCount">Количество печенюшек в упаковке:</label>
+          <input class="entry" type="number" id="cookiesCount" inputmode="numeric" min="0" step="1" placeholder="Введи">
+        </div>
+        <div class="row">
+          <span class="row-label">Углеводов в 1 печенье:</span>
+          <output class="value result" id="carbsPerCookie">0</output>
+        </div>
+        <div class="row">
+          <span class="row-label">ХЕ в 1 печенье:</span>
+          <output class="value result" id="xePerCookie">0</output>
+        </div>
+      </section>
+    </div>
+
+    <nav class="tab-bar" id="tabBar" aria-label="Разделы калькулятора">
+      <button class="tab active" id="breadTab" type="button" aria-label="Хлебные единицы" aria-selected="true">
+        <svg viewBox="0 0 64 64" fill="currentColor" stroke="none" aria-hidden="true">
+          <path d="M8 39c0-8 6-14 14-16 2-7 9-11 17-9 7 1 11 6 12 12 6 2 9 7 9 13 0 9-7 15-17 15H23C14 54 8 48 8 39Z"/>
+          <path d="m24 24 8 15M36 19l7 18M48 25l4 12" fill="none" stroke="#F8F0D9" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <button class="tab" id="cookieTab" type="button" aria-label="Печенье" aria-selected="false">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M51 18c-5 0-9-4-9-9-3-2-7-3-11-3C16 6 5 18 5 33s12 27 27 27 27-12 27-27c0-4-1-8-3-11-2 1-3 1-5 1Z"/>
+          <path d="M43 10c-1 4 1 7 5 8"/>
+          <circle cx="23" cy="24" r="2" fill="currentColor"/><circle cx="39" cy="31" r="2" fill="currentColor"/><circle cx="22" cy="42" r="2" fill="currentColor"/><circle cx="39" cy="47" r="2" fill="currentColor"/>
+        </svg>
+      </button>
+    </nav>
+  </main>
+
+  <script>
+    // Время берётся с устройства пользователя; повторная проверка нужна на границах интервалов.
+    const root = document.documentElement;
+    const themes = [
+      { name: 'night', start: 0, end: 6 },
+      { name: 'dawn', start: 6, end: 9 },
+      { name: 'day', start: 9, end: 18 },
+      { name: 'sunset', start: 18, end: 21 },
+      { name: 'night', start: 21, end: 24 }
+    ];
+    function updateTheme() {
+      const now = new Date();
+      const hour = now.getHours() + now.getMinutes() / 60;
+      const theme = themes.find(item => hour >= item.start && hour < item.end);
+      root.dataset.theme = theme ? theme.name : 'night';
+    }
+    updateTheme();
+    setInterval(updateTheme, 30_000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) updateTheme(); });
+
+    const carbs = document.getElementById('carbs');
+    const breadUnits = document.getElementById('breadUnits');
+    const gramsPerXE = document.getElementById('gramsPerXE');
+    function updateBread() {
+      const c = Number.parseFloat(carbs.value);
+      if (!Number.isFinite(c) || c <= 0) {
+        breadUnits.textContent = '0';
+        gramsPerXE.textContent = '0';
+        return;
+      }
+      breadUnits.textContent = (c / 12).toFixed(2);
+      gramsPerXE.textContent = (48 * 100 / c).toFixed(2);
+    }
+    carbs.addEventListener('input', updateBread);
+
+    const pw = document.getElementById('packageWeight');
+    const cp = document.getElementById('carbsInPackage');
+    const cc = document.getElementById('cookiesCount');
+    const carbsPerCookie = document.getElementById('carbsPerCookie');
+    const xeCookie = document.getElementById('xePerCookie');
+    function updateCookies() {
+      const weight = Number.parseFloat(pw.value);
+      const carbsInPackage = Number.parseFloat(cp.value);
+      const count = Number.parseFloat(cc.value);
+      if (![weight, carbsInPackage, count].every(Number.isFinite) || weight <= 0 || carbsInPackage < 0 || count <= 0) {
+        carbsPerCookie.textContent = '0';
+        xeCookie.textContent = '0';
+        return;
+      }
+      const perCookie = (weight * carbsInPackage / 100) / count;
+      carbsPerCookie.textContent = perCookie.toFixed(2);
+      xeCookie.textContent = (perCookie / 12).toFixed(2);
+    }
+    [pw, cp, cc].forEach(input => input.addEventListener('input', updateCookies));
+
+    const breadTab = document.getElementById('breadTab');
+    const cookieTab = document.getElementById('cookieTab');
+    const tabBar = document.getElementById('tabBar');
+    const breadScreen = document.getElementById('bread-screen');
+    const cookieScreen = document.getElementById('cookie-screen');
+    function selectTab(tab) {
+      const breadActive = tab === 'bread';
+      breadScreen.classList.toggle('active', breadActive);
+      cookieScreen.classList.toggle('active', !breadActive);
+      breadTab.classList.toggle('active', breadActive);
+      cookieTab.classList.toggle('active', !breadActive);
+      breadTab.setAttribute('aria-selected', String(breadActive));
+      cookieTab.setAttribute('aria-selected', String(!breadActive));
+      tabBar.classList.toggle('cookie-active', !breadActive);
+      document.querySelector('.content').scrollTop = 0;
+    }
+    breadTab.addEventListener('click', () => selectTab('bread'));
+    cookieTab.addEventListener('click', () => selectTab('cookie'));
+  </script>
+</body>
+</html>
